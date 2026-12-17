@@ -1,8 +1,9 @@
+import java.util.Locale;
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        zadatak3();
+        zadatak4();
     }
 
     private static void zadatak1() {
@@ -16,7 +17,7 @@ public class Main {
         System.out.println("Unesi recenicu:");
         String input = sc.nextLine();
 
-        String[] inputArr = input.split("\\s");
+        String[] inputArr = input.split("\\s+");
 
         for (int i = inputArr.length - 1; i >= 0; i--) {
             if (i != 0) {
@@ -62,12 +63,10 @@ public class Main {
     private static void zadatak3() {
         // Napišite Java program koji će omogućiti korisniku unos OIB-a.
         //  a. Provjerite je li uneseni OIB valjan prema pravilima provjere OIB-a u Hrvatskoj:
-        // i. OIB mora imati 11 znamenki
-        // ii. prvih 10 znamenki OIB-a predstavlja identifikacijski broj, a 11. znamenka je kontrolna
-        // znamenka
-        // iii. kontrolna znamenka izračunava se pomoću algoritma koji koristi prvih 10 znamenaka
-        //
-        // iv. algoritam možete pronaći ovdje: https://regos.hr/app/uploads/2018/07/KONTROLA-OIB-a.pdf
+        //      i. OIB mora imati 11 znamenki
+        //      ii. prvih 10 znamenki OIB-a predstavlja identifikacijski broj, a 11. znamenka je kontrolna znamenka
+        //      iii. kontrolna znamenka izračunava se pomoću algoritma koji koristi prvih 10 znamenaka
+        //      iv. algoritam možete pronaći ovdje: https://regos.hr/app/uploads/2018/07/KONTROLA-OIB-a.pdf
         //
         // b. Ispisati rezultat provjere.
 
@@ -107,5 +106,53 @@ public class Main {
         int zadnja = Character.getNumericValue(oib.charAt(10));
 
         System.out.println(kontrolna == zadnja ? "Ispravan OIB!" : "Neispravan OIB!");
+    }
+
+    private static void zadatak4() {
+        // Napišite Java program koji će omogućiti korisniku unos teksta.
+        //  a. Program treba analizirati uneseni tekst i izvršiti sljedeće operacije:
+        //      i. izbrojati ukupan broj riječi u tekstu
+        //      ii. identificirati palindromske riječi (riječi koje se čitaju isto i s lijeva na desno i s desna na lijevo)
+        //      i ispisati ih
+        //      iii. stvoriti novi tekst zamjenom svake riječi koja počinje samoglasnikom s riječju "Java".
+        //  b. Ispisati rezultate.
+
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Unesi text:");
+
+        String text = sc.nextLine();
+        String[] niz = text.split("\\s+");
+
+        System.out.println("Ukupno rijeci= " + niz.length);
+
+        String samoglasnici = "aeiou";
+
+        for (String rijec : niz) {
+            String palindrom = "";
+
+            for (int i = rijec.length() - 1; i >= 0; i--) {
+                palindrom += rijec.charAt(i);
+            }
+
+            if (palindrom.equalsIgnoreCase(rijec)) {
+                if (!palindrom.matches("\\d")) {
+                    System.out.println("Palindromi= " + rijec);
+                }
+            }
+        }
+
+        String zamjena = "";
+
+        for (String rijec : niz) {
+            char prvoSlovo = rijec.toLowerCase().charAt(0);
+
+            if (samoglasnici.indexOf(prvoSlovo) != -1) {
+                zamjena += ("Java ");
+            } else {
+                zamjena += (rijec + " ");
+            }
+        }
+
+        System.out.println("Tekst sa zamjenom= " + zamjena);
     }
 }
