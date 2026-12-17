@@ -15,7 +15,11 @@ public class Main {
         String[] inputArr = input.split("\\s");
 
         for (int i = inputArr.length - 1; i >= 0; i--) {
-            System.out.print(inputArr[i] + " ");
+            if (i != 0) {
+                inputArr[i] = inputArr[i].concat(" ");
+            }
+
+            System.out.print(inputArr[i]);
         }
     }
 }
