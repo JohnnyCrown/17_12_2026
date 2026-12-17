@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        zadatak2();
+        zadatak3();
     }
 
     private static void zadatak1() {
@@ -57,5 +57,55 @@ public class Main {
 
         System.out.println("Najmanji= " + najmanji);
         System.out.println("Najveci= " + najveci);
+    }
+
+    private static void zadatak3() {
+        // Napišite Java program koji će omogućiti korisniku unos OIB-a.
+        //  a. Provjerite je li uneseni OIB valjan prema pravilima provjere OIB-a u Hrvatskoj:
+        // i. OIB mora imati 11 znamenki
+        // ii. prvih 10 znamenki OIB-a predstavlja identifikacijski broj, a 11. znamenka je kontrolna
+        // znamenka
+        // iii. kontrolna znamenka izračunava se pomoću algoritma koji koristi prvih 10 znamenaka
+        //
+        // iv. algoritam možete pronaći ovdje: https://regos.hr/app/uploads/2018/07/KONTROLA-OIB-a.pdf
+        //
+        // b. Ispisati rezultat provjere.
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Unesi OIB:");
+        String oib = sc.nextLine();
+
+        final int duzina = 11;
+
+        boolean isValid = oib.length() == duzina && oib.matches("[0-9]{11}");
+        
+        if (!isValid) {
+            System.out.println("OIB mora sadrzavati " + duzina + " brojeva");
+
+            return;
+        }
+
+        int ostatak = 10;
+
+        for (int i = 0; i < 10; i++) {
+            int znamenka = Character.getNumericValue(oib.charAt(i));
+            int ostatakZbroja = (znamenka + ostatak) % 10;
+
+            System.out.println("znamenka= " + znamenka + ", ostatak zbroja= " + ostatakZbroja);
+
+            if (ostatakZbroja == 0) {
+                ostatakZbroja = 10;
+            }
+
+            ostatak = (ostatakZbroja * 2) % duzina;
+
+            System.out.println("ostatak= " + ostatak);
+        }
+
+        int kontrolna = (duzina - ostatak) % 10;
+        int zadnja = Character.getNumericValue(oib.charAt(10));
+
+        System.out.println(kontrolna == zadnja ? "Ispravan OIB!" : "Neispravan OIB!");
     }
 }
